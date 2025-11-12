@@ -1,0 +1,10 @@
+<div *ngIf="task" class="task-container">
+  <form (ngSubmit)="update()">
+    <input type="text" [(ngModel)]="task.title" name="title" placeholder="Task Title" />
+    <textarea [(ngModel)]="task.description" name="description" placeholder="Task Description"></textarea>
+    <div class="task-actions">
+      <button type="submit">Update</button>
+      <button type="button" (click)="delete()">Delete</button>
+    </div>
+  </form>
+</div>

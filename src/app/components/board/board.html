@@ -1,0 +1,12 @@
+<div class="board" cdkDropListGroup>
+  <app-column
+    *ngFor="let column of board.columns"
+    [column]="column"
+    (addTask)="addTask($event, column.id)"
+    (updateTask)="updateTask($event)"
+    (deleteTask)="deleteTask($event)"
+    cdkDropList
+    [cdkDropListData]="column.tasks"
+    (cdkDropListDropped)="drop($event)"
+  ></app-column>
+</div>

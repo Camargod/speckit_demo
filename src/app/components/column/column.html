@@ -1,0 +1,18 @@
+<div *ngIf="column">
+  <h2>{{ column.title }}</h2>
+  <div>
+    <mat-form-field>
+      <input matInput #taskTitle type="text" placeholder="New Task" />
+    </mat-form-field>
+    <button mat-raised-button color="primary" (click)="addNewTask(taskTitle.value); taskTitle.value=''">Add Task</button>
+  </div>
+  <ul cdkDropList [cdkDropListData]="column.tasks" class="task-list" [@taskAnimation]="column.tasks.length">
+    <li *ngFor="let task of column.tasks" cdkDrag>
+      <app-task
+        [task]="task"
+        (updateTask)="onUpdateTask($event)"
+        (deleteTask)="onDeleteTask($event)"
+      ></app-task>
+    </li>
+  </ul>
+</div>
